@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    img {
+      width: 180px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 22px;
+      margin: 8px;
+      border: none;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #e91e63;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Two cute cats">
+
+    <h1>Will you be my Valentine? 💌</h1>
+    <p id="text">Two cats are waiting for your answer 🐱🐱🥺</p>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const text = document.getElementById("text");
+
+    const messages = [
+      "Are you sure? 🥺",
+      "The cats will be sad 🐱💔",
+      "Think again please 😭",
+      "They practiced cuddling 😳🐾",
+      "Okay… asking again 💖😌"
+    ];
+
+    let count = 0;
+
+    noBtn.addEventListener("click", () => {
+      count++;
+      text.textContent = messages[count % messages.length];
+
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div class="card">
+          <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+          <h1>YAYYYY!! 🥰💖</h1>
+          <p>You just made this Valentine special 🌹</p>
+          <p>The cats approve 🐱🐱✨</p>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
